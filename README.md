@@ -30,9 +30,9 @@ work goes upstream, where one fix reaches everyone who runs the tool.
 
 **Highlights**
 
-- **Podman Desktop** — telemetry now turns itself off when it detects a CI environment, so pipelines no longer have to disable it by hand ([#19266](https://github.com/podman-desktop/podman-desktop/pull/19266)).
-- **Grafana** — fixed panels rendering blank when the legend display mode is hidden ([#134866](https://github.com/grafana/grafana/pull/134866)).
-- **OpenTelemetry Collector** — component authors can declare feature gates in `metadata.yaml` and `mdatagen` generates their documentation ([#14130](https://github.com/open-telemetry/opentelemetry-collector/pull/14130)).
+- **Turso** — in the MVCC engine, a checkpoint that ran while another was in progress did nothing but still reported success, with the data left only in the log. Switching to WAL mode at that moment could crash the commit in progress. Both now return `Busy` ([#12573](https://github.com/tursodatabase/turso/pull/12573)).
+- **Kubernetes** — fixed a flaky GPU test in Kubernetes CI. containerd kept cancelling the pull of its 3.9 GB CUDA image, so runs hit the 30-minute timeout, and even passing runs spent up to 24 minutes pulling. On amd64 the test now uses a 90 MB image that has everything it needs. Backports to release branches are open ([#142802](https://github.com/kubernetes/kubernetes/pull/142802)).
+- **Grafana** — stacked time series could render the same data differently depending on what loaded first: after a time range change, a series whose values flipped sign stopped stacking with the others until stacking was toggled off and on. The panel now rebuilds its stacking when the data calls for it ([#134791](https://github.com/grafana/grafana/pull/134791)).
 
 <!-- UPSTREAM-RECENT:START -->
 **Recently merged**
@@ -44,8 +44,8 @@ work goes upstream, where one fix reaches everyone who runs the tool.
 
 ## Things I've built
 
-- **[Raft KV store with deterministic simulation testing](https://github.com/sAchin-680/Distributed-KV-Store-with-Raft-Deterministic-Simulation-Testing)** (Go) — a linearizable key/value store on Raft I wrote from the paper. A deterministic simulator injects partitions and crashes and can replay any failure from a single seed. Across 10,000 seeds it found 4 real consensus bugs.
-- **[eBPF observability agent](https://github.com/sAchin-680/eBPF-observability-agent)** (Go) — HTTP/HTTPS request tracing with no changes to the traced app. It hooks the kernel and TLS libraries (OpenSSL, Go `crypto/tls`) and exports OpenTelemetry traces and metrics. Adds +0.65 ms p50 latency at 1,000 req/s, and one binary runs on kernels 5.15 and 6.8.
+- **[Raft KV store with deterministic simulation testing](https://github.com/sAchin-680/Distributed-KV-Store-with-Raft-Deterministic-Simulation-Testing)** (Go) — a linearizable key/value store on Raft I wrote from the paper, including snapshots and joint-consensus membership changes. A deterministic simulator controls time and the network, injects partitions and crashes, and replays any failure from a single seed. It caught 4 real consensus bugs, and the 10,000-seed campaign (1.7 billion events, 83 simulated hours in under 4 minutes) now runs clean. CI plants 25 known Raft bugs and fails unless the tests catch every one. Rolling upgrades on Kubernetes under load pass Porcupine's linearizability check.
+- **[eBPF observability agent](https://github.com/sAchin-680/eBPF-observability-agent)** (Go) — HTTP/HTTPS request tracing with no changes to the traced app. It hooks the kernel and TLS libraries (OpenSSL, Go `crypto/tls`) and exports OpenTelemetry traces and metrics. Adds +0.65 ms p50 latency at 1,000 req/s and starts dropping events somewhere between 8,000 and 12,000 events/s. CI runs one build on three kernels in QEMU, and it deploys as a Kubernetes DaemonSet with canary rollouts through ArgoCD.
 
 ## Toolbox
 
