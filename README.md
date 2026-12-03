@@ -23,9 +23,9 @@ work goes upstream, where one fix reaches everyone who runs the tool.
 ## Upstream
 
 <!-- UPSTREAM-SUMMARY:START -->
-**45 pull requests merged across 7 projects:** [Podman Desktop](https://github.com/podman-desktop/podman-desktop/pulls?q=is%3Apr+author%3AsAchin-680+is%3Amerged) (25) · [Grafana](https://github.com/grafana/grafana/pulls?q=is%3Apr+author%3AsAchin-680+is%3Amerged) (10) · [OpenTelemetry Collector](https://github.com/open-telemetry/opentelemetry-collector/pulls?q=is%3Apr+author%3AsAchin-680+is%3Amerged) (3) · [Turso](https://github.com/tursodatabase/turso/pulls?q=is%3Apr+author%3AsAchin-680+is%3Amerged) (3) · [AWS CDK](https://github.com/aws/aws-cdk/pulls?q=is%3Apr+author%3AsAchin-680+is%3Amerged) (2) · [kind](https://github.com/kubernetes-sigs/kind/pulls?q=is%3Apr+author%3AsAchin-680+is%3Amerged) (1) · [Kubernetes](https://github.com/kubernetes/kubernetes/pulls?q=is%3Apr+author%3AsAchin-680+is%3Amerged) (1)
+**46 pull requests merged across 7 projects:** [Podman Desktop](https://github.com/podman-desktop/podman-desktop/pulls?q=is%3Apr+author%3AsAchin-680+is%3Amerged) (25) · [Grafana](https://github.com/grafana/grafana/pulls?q=is%3Apr+author%3AsAchin-680+is%3Amerged) (10) · [Turso](https://github.com/tursodatabase/turso/pulls?q=is%3Apr+author%3AsAchin-680+is%3Amerged) (4) · [OpenTelemetry Collector](https://github.com/open-telemetry/opentelemetry-collector/pulls?q=is%3Apr+author%3AsAchin-680+is%3Amerged) (3) · [AWS CDK](https://github.com/aws/aws-cdk/pulls?q=is%3Apr+author%3AsAchin-680+is%3Amerged) (2) · [kind](https://github.com/kubernetes-sigs/kind/pulls?q=is%3Apr+author%3AsAchin-680+is%3Amerged) (1) · [Kubernetes](https://github.com/kubernetes/kubernetes/pulls?q=is%3Apr+author%3AsAchin-680+is%3Amerged) (1)
 
-[See all merged](https://github.com/search?q=is%3Apr+is%3Amerged+author%3AsAchin-680+-user%3Aobservax-io+-user%3Asachin-680+-repo%3Ahashicorp%2Fterraform-provider-aws+-repo%3Ajaegertracing%2Fjaeger+-repo%3Ajuspay%2Fhyperswitch-control-center&type=pullrequests) · [17 more in review](https://github.com/search?q=is%3Apr+is%3Aopen+author%3AsAchin-680+-user%3Aobservax-io+-user%3Asachin-680+-repo%3Ahashicorp%2Fterraform-provider-aws+-repo%3Ajaegertracing%2Fjaeger+-repo%3Ajuspay%2Fhyperswitch-control-center&type=pullrequests), including 7 in Kubernetes
+[See all merged](https://github.com/search?q=is%3Apr+is%3Amerged+author%3AsAchin-680+-user%3Aobservax-io+-user%3Asachin-680+-repo%3Ahashicorp%2Fterraform-provider-aws+-repo%3Ajaegertracing%2Fjaeger+-repo%3Ajuspay%2Fhyperswitch-control-center&type=pullrequests) · [20 more in review](https://github.com/search?q=is%3Apr+is%3Aopen+author%3AsAchin-680+-user%3Aobservax-io+-user%3Asachin-680+-repo%3Ahashicorp%2Fterraform-provider-aws+-repo%3Ajaegertracing%2Fjaeger+-repo%3Ajuspay%2Fhyperswitch-control-center&type=pullrequests), including 8 in Kubernetes
 <!-- UPSTREAM-SUMMARY:END -->
 
 **Highlights**
@@ -37,9 +37,9 @@ work goes upstream, where one fix reaches everyone who runs the tool.
 <!-- UPSTREAM-RECENT:START -->
 **Recently merged**
 
+- **Turso** — [core/mvcc: delete sqlite_schema rows once per rowid at checkpoint](https://github.com/tursodatabase/turso/pull/12612) · Dec 2026
 - **Turso** — [deps: update cfg_aliases to 0.2.2](https://github.com/tursodatabase/turso/pull/12761) · Dec 2026
 - **kind** — [Add windows/arm64 to release binaries](https://github.com/kubernetes-sigs/kind/pull/4218) · Nov 2026
-- **Grafana** — [Logs: Include data frame fields in TXT logs export](https://github.com/grafana/grafana/pull/138918) · Nov 2026
 <!-- UPSTREAM-RECENT:END -->
 
 ## Things I've built
