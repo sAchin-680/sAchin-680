@@ -15,7 +15,7 @@ from datetime import datetime
 
 USER = "sAchin-680"
 # Owners whose repos are mine, so merges there are not upstream work.
-EXCLUDE_OWNERS = {"sachin-680", "observax-io"}
+EXCLUDE_OWNERS = {"sachin-680"}
 # Upstream repos I'd rather not list.
 EXCLUDE_REPOS = {
     "hashicorp/terraform-provider-aws",
